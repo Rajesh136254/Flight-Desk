@@ -1,0 +1,17 @@
+[
+  {
+    "terms": ["corrosion", "corroded", "oxidation", "rust"],
+    "action": "DEMO ONLY: Record the visible area with overview and close-up photographs, then route it to authorized maintenance and QA for comparison with the aircraft-specific approved instructions. This sample does not define a repair or airworthiness decision.",
+    "source": "DEMO REFERENCE — DEMO_Visual_Reference.md, Corrosion-like appearance (fictional, not approved maintenance data)"
+  },
+  {
+    "terms": ["delamination", "separation", "detachment", "core degradation", "material degradation", "crumbling", "brittle"],
+    "action": "DEMO ONLY: Record the visible separation or material change with overview and close-up photographs, then route it to authorized maintenance and QA for comparison with the aircraft-specific approved instructions. This sample does not define a repair or airworthiness decision.",
+    "source": "DEMO REFERENCE — DEMO_Visual_Reference.md, Separation or material change (fictional, not approved maintenance data)"
+  },
+  {
+    "terms": ["crack", "cracking", "fracture", "deformation", "loose fastener", "missing fastener", "leakage"],
+    "action": "DEMO ONLY: Preserve the observation with overview and close-up photographs, then route it to authorized maintenance and QA for comparison with the aircraft-specific approved instructions. This sample does not define a repair or airworthiness decision.",
+    "source": "DEMO REFERENCE — DEMO_Visual_Reference.md, Crack, hardware, or leakage appearance (fictional, not approved maintenance data)"
+  }
+]

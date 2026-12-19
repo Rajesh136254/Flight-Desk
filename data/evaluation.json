@@ -1,0 +1,428 @@
+{
+  "datasets": [
+    {
+      "name": "MFGNet-Gear",
+      "license": "CC BY 4.0",
+      "type": "synthetic 3D meshes",
+      "available_samples": 12,
+      "processed_samples": 12,
+      "categories": [
+        "G0",
+        "P0",
+        "W0",
+        "R0"
+      ],
+      "model": "Random forest on mesh geometry",
+      "model_version": "1",
+      "metrics": {
+        "precision_macro": 0.5,
+        "recall_macro": 0.5,
+        "f1_macro": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "tested_samples": 4,
+        "incorrect_predictions": 2,
+        "split": "2 train / 1 test per class, same gear design; exploratory only"
+      },
+      "samples": [
+        {
+          "file": "T20ID10G0_00001.PLY",
+          "label": "G0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10G0/T20ID10G0_00001.PLY",
+          "bytes": 27660,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10G0_00002.PLY",
+          "label": "G0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10G0/T20ID10G0_00002.PLY",
+          "bytes": 27660,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10G0_00003.PLY",
+          "label": "G0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10G0/T20ID10G0_00003.PLY",
+          "bytes": 31340,
+          "prediction": "R0",
+          "correct": false,
+          "split": "test"
+        },
+        {
+          "file": "T20ID10P0_00001.PLY",
+          "label": "P0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10P0/T20ID10P0_00001.PLY",
+          "bytes": 6703359,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10P0_00002.PLY",
+          "label": "P0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10P0/T20ID10P0_00002.PLY",
+          "bytes": 6630471,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10P0_00003.PLY",
+          "label": "P0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10P0/T20ID10P0_00003.PLY",
+          "bytes": 2611314,
+          "prediction": "P0",
+          "correct": true,
+          "split": "test"
+        },
+        {
+          "file": "T20ID10W0_00001.PLY",
+          "label": "W0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10W0/T20ID10W0_00001.PLY",
+          "bytes": 27384,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10W0_00002.PLY",
+          "label": "W0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10W0/T20ID10W0_00002.PLY",
+          "bytes": 27384,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10W0_00003.PLY",
+          "label": "W0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10W0/T20ID10W0_00003.PLY",
+          "bytes": 27016,
+          "prediction": "W0",
+          "correct": true,
+          "split": "test"
+        },
+        {
+          "file": "T20ID10R0_00001.PLY",
+          "label": "R0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10R0/T20ID10R0_00001.PLY",
+          "bytes": 32536,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10R0_00002.PLY",
+          "label": "R0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10R0/T20ID10R0_00002.PLY",
+          "bytes": 32720,
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "file": "T20ID10R0_00003.PLY",
+          "label": "R0",
+          "format": "ply",
+          "source": "mesh_ply/T20ID10R0/T20ID10R0_00003.PLY",
+          "bytes": 28948,
+          "prediction": "G0",
+          "correct": false,
+          "split": "test"
+        }
+      ],
+      "dataset_version": "0eaea5d2fddb5922c9f90e8d1cd2d5a4c33b85b8"
+    },
+    {
+      "name": "Gear Inspection Dataset (GID)",
+      "license": "Non-commercial research or teaching only",
+      "type": "public gear photographs",
+      "available_samples": 15,
+      "processed_samples": 15,
+      "categories": [
+        "hp_cm",
+        "hp_cd",
+        "kp"
+      ],
+      "model": "Random forest on grayscale histogram and image regions",
+      "model_version": "1",
+      "dataset_version": "Google Drive archive 1CZo-Ab5BXkTjV-b1-NIFzYMjfJQMl4nG",
+      "metrics": {
+        "precision_macro": 0.5,
+        "recall_macro": 0.667,
+        "f1_macro": 0.556,
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "tested_samples": 3,
+        "incorrect_predictions": 1,
+        "validation_correct": 3,
+        "validation_samples": 3,
+        "split": "9 training, 3 validation, 3 test images; tiny exploratory sample"
+      },
+      "samples": [
+        {
+          "image": "2_H2_817171_IO-NIONO_ID2021-06-02-19-33-04-1-1_D8.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/2_H2_817171_IO-NIONO_ID2021-06-02-19-33-04-1-1_D8.jpg",
+          "bytes": 443857,
+          "image_id": 592,
+          "labels": [
+            1
+          ],
+          "label": "hp_cm",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "2_H2_817171_IO-NIONO_ID2021-06-02-19-43-03-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/2_H2_817171_IO-NIONO_ID2021-06-02-19-43-03-1-1.jpg",
+          "bytes": 451353,
+          "image_id": 612,
+          "labels": [
+            1
+          ],
+          "label": "hp_cm",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "3_H2_817171_IO-NIONO_ID2021-06-02-19-32-20-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/3_H2_817171_IO-NIONO_ID2021-06-02-19-32-20-1-1.jpg",
+          "bytes": 352177,
+          "image_id": 1060,
+          "labels": [
+            1
+          ],
+          "label": "hp_cm",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "4_H2_817171_IO-NIONO_ID2021-06-02-19-36-54-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/4_H2_817171_IO-NIONO_ID2021-06-02-19-36-54-1-1.jpg",
+          "bytes": 376410,
+          "image_id": 1586,
+          "labels": [
+            1
+          ],
+          "label": "hp_cm",
+          "prediction": null,
+          "correct": null,
+          "split": "validation"
+        },
+        {
+          "image": "4_H2_817171_IO-NIONO_ID2021-06-15-15-24-25-2-1&ori.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/4_H2_817171_IO-NIONO_ID2021-06-15-15-24-25-2-1&ori.jpg",
+          "bytes": 524840,
+          "image_id": 1649,
+          "labels": [
+            1
+          ],
+          "label": "hp_cm",
+          "prediction": "hp_cm",
+          "correct": true,
+          "split": "test"
+        },
+        {
+          "image": "1__H2_817171_IO-NIO198M_210119A0184-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/1__H2_817171_IO-NIO198M_210119A0184-1-1.jpg",
+          "bytes": 799294,
+          "image_id": 214,
+          "labels": [
+            2
+          ],
+          "label": "hp_cd",
+          "prediction": null,
+          "correct": null,
+          "split": "validation"
+        },
+        {
+          "image": "2__H2_817171_IO-NIONO_ID2021-05-24-11-23-29-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/2__H2_817171_IO-NIONO_ID2021-05-24-11-23-29-1-1.jpg",
+          "bytes": 745465,
+          "image_id": 755,
+          "labels": [
+            2
+          ],
+          "label": "hp_cd",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "3_6__H2_817171_IO-NIO198M_210401A0156-1-2.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/3_6__H2_817171_IO-NIO198M_210401A0156-1-2.jpg",
+          "bytes": 746242,
+          "image_id": 838,
+          "labels": [
+            2
+          ],
+          "label": "hp_cd",
+          "prediction": "hp_cd",
+          "correct": true,
+          "split": "test"
+        },
+        {
+          "image": "4__H2_817171_IO-NIONO_ID2021-05-24-11-23-29-2-2.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/4__H2_817171_IO-NIONO_ID2021-05-24-11-23-29-2-2.jpg",
+          "bytes": 780539,
+          "image_id": 1741,
+          "labels": [
+            2
+          ],
+          "label": "hp_cd",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "4_H2_817171_IO-NIONO_ID2021-06-02-19-43-03-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/4_H2_817171_IO-NIONO_ID2021-06-02-19-43-03-1-1.jpg",
+          "bytes": 432067,
+          "image_id": 1593,
+          "labels": [
+            2
+          ],
+          "label": "hp_cd",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "2_10__H2_817171_IO-NIO198M_210316A0303-1-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/2_10__H2_817171_IO-NIO198M_210316A0303-1-1.jpg",
+          "bytes": 808841,
+          "image_id": 429,
+          "labels": [
+            3
+          ],
+          "label": "kp",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "2_H2_817171_IO-NIONO_ID2021-06-16-13-29-41-2-1&ori.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/2_H2_817171_IO-NIONO_ID2021-06-16-13-29-41-2-1&ori.jpg",
+          "bytes": 677551,
+          "image_id": 700,
+          "labels": [
+            3
+          ],
+          "label": "kp",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "3_chimian_23671226_20210513_105659644_3.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/3_chimian_23671226_20210513_105659644_3.jpg",
+          "bytes": 477353,
+          "image_id": 988,
+          "labels": [
+            3
+          ],
+          "label": "kp",
+          "prediction": null,
+          "correct": null,
+          "split": "train"
+        },
+        {
+          "image": "4__H2_817171_IO-NIO198M_210421A0010-2-2.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/4__H2_817171_IO-NIO198M_210421A0010-2-2.jpg",
+          "bytes": 834060,
+          "image_id": 1734,
+          "labels": [
+            3
+          ],
+          "label": "kp",
+          "prediction": null,
+          "correct": null,
+          "split": "validation"
+        },
+        {
+          "image": "4_H2_817171_IO-NIONO_ID2021-06-02-19-24-57-2-1.jpg",
+          "source": "\u2502\u258c\u252c\u2553\u255d\u221e\u2593\u0393\u2569\u00b2\u255b\u258c\u255d\u00bb-1/train/4_H2_817171_IO-NIONO_ID2021-06-02-19-24-57-2-1.jpg",
+          "bytes": 476110,
+          "image_id": 1579,
+          "labels": [
+            3
+          ],
+          "label": "kp",
+          "prediction": "hp_cm",
+          "correct": false,
+          "split": "test"
+        }
+      ]
+    },
+    {
+      "name": "Real helicopter maintenance photographs",
+      "license": "Customer supplied only",
+      "type": "real helicopter photographs",
+      "available_samples": 0,
+      "processed_samples": 0,
+      "categories": [],
+      "model": "None",
+      "model_version": "None",
+      "metrics": "Not evaluated",
+      "samples": []
+    }
+  ],
+  "generated_at": "2026-12-12T11:47:36.718443+00:00"
+}

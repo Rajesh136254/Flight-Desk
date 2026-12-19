@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+helicopter.db
+storage/
+data/raw/
+data/processed/
+*.pyc
+.env
+pgdata/
+pg.log
