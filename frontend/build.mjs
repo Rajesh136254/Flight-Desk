@@ -5,7 +5,7 @@ import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 
 await mkdir('dist/assets', {recursive:true});
-await build({entryPoints:['src.tsx'],bundle:true,format:'esm',outfile:'dist/assets/app.js',jsx:'automatic',minify:true});
+await build({entryPoints:['src.tsx'],bundle:true,format:'esm',outfile:'dist/assets/app.js',jsx:'automatic',minify:true,define:{'import.meta.env.VITE_API_URL':JSON.stringify(process.env.VITE_API_URL||'')}});
 const styles = await readFile('style.css','utf8');
 const css = await postcss([tailwindcss({content:['./index.html','./src.tsx']}),autoprefixer]).process(styles,{from:'style.css'});
 await writeFile('dist/assets/app.css',css.css);

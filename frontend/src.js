@@ -8,13 +8,13 @@ import MaintenancePlans from './MaintenancePlans';
 import PartsManagement from './PartsManagement';
 import ImpactSavings from './ImpactSavings';
 import FlightDeskAgent from './FlightDeskAgent';
-const API = '/api';
+import { apiUrl } from './api';
 const roleLabel = (role) => role === 'admin' ? 'Shop Incharge' : role === 'technician' ? 'Technician' : role === 'qa' ? 'QA inspector' : role;
 const tabs = [['Dashboard', LayoutDashboard], ['Aircraft', Plane], ['Maintenance plans', CalendarClock], ['Inspections', ClipboardCheck], ['AI Analysis', FlaskConical], ['Reports', FileText], ['Parts Management', Package], ['Impact & ROI', TrendingUp], ['Users & Settings', Settings]];
 export function App() {
     const [users, setUsers] = useState([]), [token, setToken] = useState(localStorage.getItem('token') || ''), [actor, setActor] = useState(null), [tab, setTab] = useState('Dashboard');
     const [aircraft, setAircraft] = useState([]), [schedules, setSchedules] = useState([]), [jobs, setJobs] = useState([]), [parts, setParts] = useState([]), [analyses, setAnalyses] = useState([]), [dashboard, setDashboard] = useState({}), [selected, setSelected] = useState(null), [notice, setNotice] = useState(''), [busy, setBusy] = useState(false);
-    async function call(path, options = {}) { const response = await fetch(API + path, { ...options, headers: { 'x-token': token, ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...(options.headers || {}) } }); if (!response.ok) {
+    async function call(path, options = {}) { const response = await fetch(apiUrl(path), { ...options, headers: { 'x-token': token, ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...(options.headers || {}) } }); if (!response.ok) {
         let error = await response.json().catch(() => ({ detail: response.statusText }));
         throw new Error(typeof error.detail === 'string' ? error.detail : JSON.stringify(error.detail));
     } return response.json(); }
@@ -77,7 +77,7 @@ function formatDate(value) { const date = new Date(value); return Number.isNaN(d
 function Metric({ label, value, icon }) { return _jsxs("div", { className: "metric", children: [_jsxs("div", { className: "metricTop", children: [_jsx("span", { children: label }), icon] }), _jsx("strong", { children: typeof value === 'object' ? value.f1_macro === undefined ? 'Not evaluated' : 'F1 ' + value.f1_macro : String(value) })] }); }
 function SecureImage({ path, token }) {
     const [source, setSource] = useState('');
-    useEffect(() => { let current = true; let objectUrl = ''; fetch(path, { headers: { 'x-token': token } }).then(response => { if (!response.ok)
+    useEffect(() => { let current = true; let objectUrl = ''; fetch(apiUrl(path), { headers: { 'x-token': token } }).then(response => { if (!response.ok)
         throw new Error('Image unavailable'); return response.blob(); }).then(blob => { objectUrl = URL.createObjectURL(blob); if (current)
         setSource(objectUrl); }).catch(() => { }); return () => { current = false; if (objectUrl)
         URL.revokeObjectURL(objectUrl); }; }, [path, token]);
@@ -134,7 +134,7 @@ function ReportControls({ job, token, downloadOnly = false }) {
         setError('');
         setLoading(true);
         try {
-            const response = await fetch(API + '/jobs/' + job.id + '/report', { headers: { 'x-token': token } });
+            const response = await fetch(apiUrl('/jobs/' + job.id + '/report'), { headers: { 'x-token': token } });
             if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) {
                 const body = await response.json().catch(() => null);
                 throw new Error(typeof body?.detail === 'string' ? body.detail : 'Unable to open the inspection PDF. Try again.');
@@ -209,7 +209,7 @@ function LoginForm({ notice, onSignedIn }) {
         setPending(true);
         setError('');
         try {
-            const response = await fetch('/api/login', {
+            const response = await fetch(apiUrl('/login'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, password }),

@@ -25,14 +25,21 @@ import joblib
 from pydantic import BaseModel, Field
 from inspection_report import REPORT_LAYOUT, render_inspection_report
 from sqlalchemy import Column, ForeignKey, Integer, Numeric, String, Text, create_engine, inspect, select
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, Session, relationship, sessionmaker
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / '.env')
 STORAGE = ROOT / 'storage'
 STORAGE.mkdir(exist_ok=True)
-DATABASE_URL = os.getenv('DATABASE_URL', f'sqlite:///{ROOT / "helicopter.db"}')
-engine = create_engine(DATABASE_URL, connect_args={'check_same_thread': False} if DATABASE_URL.startswith('sqlite') else {})
+def normalize_database_url(value):
+    url = make_url(value)
+    if url.drivername in ('postgres', 'postgresql'):
+        return url.set(drivername='postgresql+psycopg')
+    return url
+
+DATABASE_URL = normalize_database_url(os.getenv('DATABASE_URL', f'sqlite:///{ROOT / "helicopter.db"}'))
+engine = create_engine(DATABASE_URL, connect_args={'check_same_thread': False} if DATABASE_URL.drivername.startswith('sqlite') else {})
 SessionLocal = sessionmaker(engine)
 
 class Base(DeclarativeBase):

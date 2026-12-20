@@ -13,7 +13,7 @@ global.HTMLElement = dom.window.HTMLElement;
 global.localStorage = dom.window.localStorage;
 global.FormData = dom.window.FormData;
 
-const bundle = buildSync({entryPoints:['src.tsx'],bundle:true,platform:'node',format:'cjs',write:false,packages:'external',loader:{'.css':'empty'},jsx:'automatic'});
+const bundle = buildSync({entryPoints:['src.tsx'],bundle:true,platform:'node',format:'cjs',write:false,packages:'external',loader:{'.css':'empty'},jsx:'automatic',define:{'import.meta.env.VITE_API_URL':JSON.stringify('')}});
 const compiled = new Module(path.join(__dirname,'src.test-bundle.cjs'),module);
 compiled.filename = path.join(__dirname,'src.test-bundle.cjs');
 compiled.paths = Module._nodeModulePaths(__dirname);

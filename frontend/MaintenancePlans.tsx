@@ -1,5 +1,6 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {CalendarClock, Check, ChevronDown, Plus, Trash2, FileSpreadsheet, Download, Upload} from 'lucide-react';
+import {apiUrl} from './api';
 
 type Item = Record<string, any>;
 type Props = {
@@ -288,7 +289,7 @@ export default function MaintenancePlans({schedules, call, action, isAdmin}: Pro
         <label>Checklist source / maintenance programme reference<input value={source} onChange={event => setSource(event.target.value)} placeholder="Document title and revision" required/></label>
         <div className="workbookImport">
           <div className="workbookImportHead"><span className="workbookIcon"><FileSpreadsheet size={19}/></span><div><b>Upload checklist from Excel</b><small>Import task rows from an .xlsx workbook, review them, then save the checklist revision.</small></div></div>
-          <div className="workbookImportActions"><a href="/api/checklist-template" className="templateLink"><Download size={15}/> Download Excel template</a><label className="workbookUpload"><Upload size={16}/>{importBusy ? 'Reading workbook…' : 'Choose Excel file'}<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" disabled={importBusy} onChange={event => {const file = event.target.files?.[0]; if (file) void previewWorkbook(file); event.target.value = '';}}/></label></div>
+          <div className="workbookImportActions"><a href={apiUrl('/checklist-template')} className="templateLink"><Download size={15}/> Download Excel template</a><label className="workbookUpload"><Upload size={16}/>{importBusy ? 'Reading workbook…' : 'Choose Excel file'}<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" disabled={importBusy} onChange={event => {const file = event.target.files?.[0]; if (file) void previewWorkbook(file); event.target.value = '';}}/></label></div>
           <small className="workbookHint">Required columns: Component, Task Description, Approved Reference, Evidence Type.</small>
           {importError && <div className="workbookError" role="alert">{importError}</div>}
           {importedTasks.length > 0 && <div className="workbookPreview"><b>Found {importedTasks.length} checklist {importedTasks.length === 1 ? 'item' : 'items'}</b><span>{importedTasks.slice(0, 4).map(task => task.component).join(' · ')}{importedTasks.length > 4 ? ` · +${importedTasks.length - 4} more` : ''}</span><div><button type="button" className="primary" onClick={() => applyWorkbook('replace')}>Use imported checklist</button>{draft.length > 0 && <button type="button" onClick={() => applyWorkbook('append')}>Add to current draft</button>}</div></div>}

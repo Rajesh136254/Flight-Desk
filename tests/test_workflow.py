@@ -20,6 +20,12 @@ def auth(role):
     token = client.post('/api/login',json={'name':name,'password':password}).json()['token']
     return {'x-token':token}
 
+def test_postgres_urls_use_psycopg3_driver():
+    normalize = importlib.import_module('app').normalize_database_url
+    assert normalize('postgresql://user:pass@db.example/test').drivername == 'postgresql+psycopg'
+    assert normalize('postgres://user:pass@db.example/test').drivername == 'postgresql+psycopg'
+    assert normalize('sqlite:///test.db').drivername == 'sqlite'
+
 def test_agent_chat_answers_and_blocks_non_admin_actions(monkeypatch):
     module = importlib.import_module('app')
     responses = [

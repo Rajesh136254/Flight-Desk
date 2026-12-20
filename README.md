@@ -2,6 +2,12 @@
 
 This project implements a fictional helicopter scheduled inspection workflow. It runs React and TypeScript on the frontend and FastAPI with SQLAlchemy on the backend. The local `.env` connects the app to the PostgreSQL 18 server at `127.0.0.1:5432`, using the `helicopter_inspection_mvp` database. The two aircraft and their related demo records were migrated from SQLite and verified through the API.
 
+## Deploy separate services to Render
+
+Create a **Web Service** for the backend with the repository root as its Root Directory, build command `pip install -r requirements.txt`, and start command `uvicorn app:app --app-dir backend --host 0.0.0.0 --port $PORT`. Set `DATABASE_URL` to the Neon connection string and `FRONTEND_ORIGIN` to the exact deployed frontend origin, such as `https://flight-desk-ui.onrender.com`. Standard Neon `postgresql://` and `postgres://` URLs are normalized to the installed Psycopg 3 driver.
+
+Create a **Static Site** for the frontend with Root Directory `frontend`, build command `npm ci && npm run build`, and Publish Directory `dist`. Set `VITE_API_URL` to the backend origin only, such as `https://flight-desk-api.onrender.com` (no trailing slash and no `/api`). This value is injected during the frontend build, so redeploy after changing it. The API helper defaults to same-origin `/api` for local or combined-service deployment.
+
 ## Start locally
 
 Install Python 3.10+ and Node 18+. From this folder:

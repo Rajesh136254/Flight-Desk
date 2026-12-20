@@ -7,15 +7,15 @@ import MaintenancePlans from './MaintenancePlans';
 import PartsManagement from './PartsManagement';
 import ImpactSavings from './ImpactSavings';
 import FlightDeskAgent from './FlightDeskAgent';
+import {apiUrl} from './api';
 
 type Item = Record<string, any>;
-const API='/api';
 const roleLabel=(role:string)=>role==='admin'?'Shop Incharge':role==='technician'?'Technician':role==='qa'?'QA inspector':role;
 const tabs=[['Dashboard',LayoutDashboard],['Aircraft',Plane],['Maintenance plans',CalendarClock],['Inspections',ClipboardCheck],['AI Analysis',FlaskConical],['Reports',FileText],['Parts Management',Package],['Impact & ROI',TrendingUp],['Users & Settings',Settings]] as const;
 export function App(){
  const [users,setUsers]=useState<Item[]>([]),[token,setToken]=useState(localStorage.getItem('token')||''),[actor,setActor]=useState<Item|null>(null),[tab,setTab]=useState('Dashboard');
  const [aircraft,setAircraft]=useState<Item[]>([]),[schedules,setSchedules]=useState<Item[]>([]),[jobs,setJobs]=useState<Item[]>([]),[parts,setParts]=useState<Item[]>([]),[analyses,setAnalyses]=useState<Item[]>([]),[dashboard,setDashboard]=useState<Item>({}),[selected,setSelected]=useState<Item|null>(null),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
- async function call(path:string,options:RequestInit={}){const response=await fetch(API+path,{...options,headers:{'x-token':token,...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(options.headers||{})}});if(!response.ok){let error=await response.json().catch(()=>({detail:response.statusText}));throw new Error(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail))}return response.json()}
+ async function call(path:string,options:RequestInit={}){const response=await fetch(apiUrl(path),{...options,headers:{'x-token':token,...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(options.headers||{})}});if(!response.ok){let error=await response.json().catch(()=>({detail:response.statusText}));throw new Error(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail))}return response.json()}
  async function refresh(){try{const restricted=['technician','qa'].includes(actor?.role||'');const [a,s,j,d,p]=await Promise.all([restricted?Promise.resolve([]):call('/aircraft'),restricted?Promise.resolve([]):call('/schedules'),call('/jobs'),call('/dashboard'),actor?.role==='qa'?Promise.resolve([]):call('/parts')]);setAircraft(a);setSchedules(s);setJobs(j);setParts(p);setDashboard(d);if(selected){setSelected(await call('/jobs/'+selected.id))}}catch(e){setNotice(String(e))}}
  useEffect(()=>{if(!token)return;call('/me').then(setActor).catch(()=>{localStorage.removeItem('token');setToken('');setActor(null)})},[token]);
  useEffect(()=>{if(actor){refresh();if(actor.role==='admin')call('/users').then(setUsers).catch(()=>{});else if(actor.role==='qa')call('/technicians').then(setUsers).catch(error=>setNotice(String(error)))}},[actor?.id]);
@@ -49,7 +49,7 @@ function formatDate(value:string){const date=new Date(value);return Number.isNaN
 function Metric({label,value,icon}:{label:string,value:any,icon?:React.ReactNode}){return <div className="metric"><div className="metricTop"><span>{label}</span>{icon}</div><strong>{typeof value==='object'?value.f1_macro===undefined?'Not evaluated':'F1 '+value.f1_macro:String(value)}</strong></div>}
 function SecureImage({path,token}:{path:string,token:string}){
  const [source,setSource]=useState('');
- useEffect(()=>{let current=true;let objectUrl='';fetch(path,{headers:{'x-token':token}}).then(response=>{if(!response.ok)throw new Error('Image unavailable');return response.blob()}).then(blob=>{objectUrl=URL.createObjectURL(blob);if(current)setSource(objectUrl)}).catch(()=>{});return()=>{current=false;if(objectUrl)URL.revokeObjectURL(objectUrl)}},[path,token]);
+ useEffect(()=>{let current=true;let objectUrl='';fetch(apiUrl(path),{headers:{'x-token':token}}).then(response=>{if(!response.ok)throw new Error('Image unavailable');return response.blob()}).then(blob=>{objectUrl=URL.createObjectURL(blob);if(current)setSource(objectUrl)}).catch(()=>{});return()=>{current=false;if(objectUrl)URL.revokeObjectURL(objectUrl)}},[path,token]);
  return <img src={source} alt="Inspection evidence"/>;
 }
 function JobTable({jobs,open,badge}:{jobs:Item[],open:(id:number)=>void,badge:(x:string)=>React.ReactNode}){return <table><thead><tr><th>INSPECTION</th><th>AIRCRAFT</th><th>SCHEDULE</th><th>STATUS</th><th>TECHNICIAN</th><th>QA REVIEWER</th><th></th></tr></thead><tbody>{jobs.map(j=><tr key={j.id}><td><b>INS-{String(j.id).padStart(4,'0')}</b></td><td>{j.registration}</td><td>{j.schedule}</td><td>{badge(j.status)}</td><td>{j.technician_name||'Unassigned'}</td><td>{j.qa_name||'Unassigned'}</td><td><button className="textbutton" onClick={()=>open(j.id)}>Open →</button></td></tr>)}</tbody></table>}
@@ -118,7 +118,7 @@ function ReportControls({job,token,downloadOnly=false}:{job:Item;token:string;do
    setError('');
    setLoading(true);
    try {
-     const response=await fetch(API+'/jobs/'+job.id+'/report',{headers:{'x-token':token}});
+    const response=await fetch(apiUrl('/jobs/'+job.id+'/report'),{headers:{'x-token':token}});
      if(!response.ok||!response.headers.get('content-type')?.includes('application/pdf')){
        const body=await response.json().catch(()=>null);
        throw new Error(typeof body?.detail==='string'?body.detail:'Unable to open the inspection PDF. Try again.');
@@ -204,7 +204,7 @@ function LoginForm({notice,onSignedIn}:{notice:string;onSignedIn:(session:{token
    setPending(true);
    setError('');
    try {
-     const response=await fetch('/api/login',{
+    const response=await fetch(apiUrl('/login'),{
        method:'POST',
        headers:{'Content-Type':'application/json'},
        body:JSON.stringify({name,password}),
