@@ -1,5 +1,6 @@
 import base64
 import bcrypt
+from contextlib import asynccontextmanager
 import io
 import json
 import math
@@ -179,7 +180,19 @@ Base.metadata.create_all(engine)
 if 'qa_id' not in {column['name'] for column in inspect(engine).get_columns('jobs')}:
     with engine.begin() as connection:
         connection.exec_driver_sql('ALTER TABLE jobs ADD COLUMN qa_id INTEGER REFERENCES users(id)')
-app = FastAPI(title='Flight Desk')
+@asynccontextmanager
+async def lifespan(_app):
+    if os.getenv('SEED_DEMO_DATA', '').strip().lower() not in ('1', 'true', 'yes'):
+        yield
+        return
+    from seed import seed_demo_data
+    if seed_demo_data():
+        print('Demo database seeded on startup.')
+    else:
+        print('Demo database already contains users; existing data retained.')
+    yield
+
+app = FastAPI(title='Flight Desk', lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv('FRONTEND_ORIGIN', 'http://localhost:5173').split(','), allow_methods=['*'], allow_headers=['*'])
 
 ACTIVE_JOB_STATUSES = ('Due', 'Assigned to technician', 'In Progress', 'Submitted to Administrator', 'Submitted for QA', 'Needs Reinspection', 'Rejected')

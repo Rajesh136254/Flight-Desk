@@ -12,6 +12,7 @@ import app
 app.STORAGE = TEST_DB / 'storage'
 app.STORAGE.mkdir()
 import seed
+seed.seed_demo_data()
 
 def pytest_sessionfinish(session, exitstatus):
     app.engine.dispose()

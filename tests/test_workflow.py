@@ -26,6 +26,20 @@ def test_postgres_urls_use_psycopg3_driver():
     assert normalize('postgres://user:pass@db.example/test').drivername == 'postgresql+psycopg'
     assert normalize('sqlite:///test.db').drivername == 'sqlite'
 
+def test_deploy_flag_runs_demo_seed_during_startup(monkeypatch):
+    seed_module = importlib.import_module('seed')
+    calls = []
+
+    def fake_seed():
+        calls.append(True)
+        return True
+
+    monkeypatch.setenv('SEED_DEMO_DATA', 'true')
+    monkeypatch.setattr(seed_module, 'seed_demo_data', fake_seed)
+    with TestClient(app):
+        pass
+    assert calls == [True]
+
 def test_agent_chat_answers_and_blocks_non_admin_actions(monkeypatch):
     module = importlib.import_module('app')
     responses = [

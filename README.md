@@ -8,6 +8,8 @@ Create a **Web Service** for the backend with the repository root as its Root Di
 
 Create a **Static Site** for the frontend with Root Directory `frontend`, build command `npm ci && npm run build`, and Publish Directory `dist`. Set `VITE_API_URL` to the backend origin only, such as `https://flight-desk-api.onrender.com` (no trailing slash and no `/api`). This value is injected during the frontend build, so redeploy after changing it. The API helper defaults to same-origin `/api` for local or combined-service deployment.
 
+For a demo deployment that should create sample aircraft, plans, and shared demo accounts on first startup, set `SEED_DEMO_DATA=true` on the backend service. Seeding runs only when the database has no users; subsequent restarts retain existing data. The seeded passwords are public demo credentials, so do not enable this on a production deployment.
+
 ## Start locally
 
 Install Python 3.10+ and Node 18+. From this folder:
