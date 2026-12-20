@@ -41,6 +41,8 @@ Sign in as the Shop Incharge to manage aircraft, maintenance plans and QA assign
 
 Image analysis checks file format, resolution and contrast. Set `OPENAI_API_KEY` and optionally `AI_MODEL` and `AI_API_URL` for structured vision observations. Without a provider, the result says **Unable to determine** and needs human review.
 
+**Flight Desk Agent** uses the configured AI provider (`AI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY`) to answer questions using the signed-in user's role-visible inspection context. The user's message and that context are sent to the configured provider. Shop Incharge users may receive proposals to raise an inspection or assign a technician or QA reviewer; each proposal is validated by the backend and requires explicit confirmation before the existing audited API action runs. The Agent does not approve inspections, replace physical inspection, or provide maintenance instructions. Without an AI provider key, the Agent is unavailable.
+
 ### Demo visual references and model failover
 
 `backend/reference_docs/DEMO_Visual_Reference.md` and `demo_visual_reference.json` provide fictional, clearly labeled demo-only text references. When an AI finding matches a demo category such as corrosion-like appearance, material separation, cracking, hardware, or leakage, the finding shows the demo suggestion and source title. These are not maintenance instructions and must be replaced with operator-approved documents before operational use. `Screenshot_5.png` can demonstrate the material-separation category; it is a material sample, not a confirmed aircraft part. The other supplied photos may produce no finding and therefore no matched reference.

@@ -20,6 +20,26 @@ def auth(role):
     token = client.post('/api/login',json={'name':name,'password':password}).json()['token']
     return {'x-token':token}
 
+def test_agent_chat_answers_and_blocks_non_admin_actions(monkeypatch):
+    module = importlib.import_module('app')
+    responses = [
+        json.dumps({'reply':'There are inspections in your workspace.','action':None}),
+        json.dumps({'reply':'I can help raise an inspection.','action':{'type':'raise_inspection','aircraft_id':1,'schedule_id':1,'hours':100}}),
+    ]
+
+    async def fake_completion(messages):
+        return responses.pop(0)
+
+    monkeypatch.setattr(module, 'request_agent_completion', fake_completion)
+    admin_reply = client.post('/api/agent/chat', json={'message':'How many inspections are open?'}, headers=auth('admin'))
+    assert admin_reply.status_code == 200
+    assert admin_reply.json() == {'reply':'There are inspections in your workspace.','action':None}
+
+    technician_reply = client.post('/api/agent/chat', json={'message':'Raise an inspection'}, headers=auth('technician'))
+    assert technician_reply.status_code == 200
+    assert technician_reply.json()['action'] is None
+    assert 'Only the Shop Incharge' in technician_reply.json()['reply']
+
 def test_dataset_samples_are_real_ply():
     root = Path(__file__).resolve().parents[1]
     import json

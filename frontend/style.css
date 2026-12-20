@@ -162,3 +162,64 @@
 .impactMetric.impactPositive strong{color:#18745f}
 .impactMetric.impactNegative{border-top:3px solid #c68a43}
 .impactMetric.impactNegative strong{color:#96551f}
+
+.agentLauncher{position:fixed;right:22px;bottom:22px;z-index:901;display:grid;place-items:center;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:#167f73;color:#fff;box-shadow:0 7px 22px rgba(20,66,61,.28);transition:transform .16s,background .16s}
+.agentLauncher:hover{transform:translateY(-2px);background:#126e65}
+.agentLauncher:focus-visible{outline:3px solid #9ed5c9;outline-offset:3px}
+.agentPanel{position:fixed;right:22px;bottom:88px;z-index:900;width:min(440px,calc(100vw - 32px));height:min(660px,calc(100dvh - 120px));min-height:360px}
+.agentPanel.expanded{width:min(820px,calc(100vw - 48px));height:min(820px,calc(100dvh - 120px))}
+.agentWorkspace{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100%;min-height:0;overflow:hidden;border:1px solid #dfe8e9;border-radius:14px;background:#fff;box-shadow:0 18px 54px rgba(20,47,54,.22)}
+.agentHeader{display:grid;grid-template-columns:minmax(0,1fr) 34px 34px;gap:8px;align-items:center;padding:14px 16px 12px;border-bottom:1px solid #e6edef;background:#fff}
+.agentTitle{display:flex;align-items:center;gap:12px;min-width:0}
+.agentMark{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:10px;background:#e4f3ef;color:#187f73}
+.agentTitle .eyebrow{margin-bottom:3px;color:#478c7e}
+.agentTitle h1{margin:0;color:#243a42;font-family:'Instrument Sans',sans-serif;font-size:17px;line-height:1.2}
+.agentExpand,.agentClose{grid-row:1;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:#73858a}
+.agentExpand{grid-column:2}
+.agentClose{grid-column:3}
+.agentExpand:hover,.agentClose:hover{background:#f0f5f4;color:#315b55}
+.agentPrivacy{grid-column:1/-1;display:flex;align-items:flex-start;gap:7px;max-width:100%;color:#71838a;font-size:10px;line-height:1.4}
+.agentPrivacy svg{flex:none;color:#318c78}
+.agentThread{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto;padding:16px;background:#f7f9f9;scrollbar-color:#c4d2d2 transparent;scrollbar-width:thin}
+.agentMessage{display:grid;gap:7px;max-width:min(760px,88%);align-self:flex-start;min-width:0}
+.agentMessage.user{align-self:flex-end;max-width:min(620px,82%);padding:11px 15px;border:1px solid #d5e9e3;border-radius:12px 12px 3px 12px;background:#eaf5f1}
+.agentMessageLabel{display:flex;align-items:center;gap:6px;color:#608078;font-size:10px;font-weight:700}
+.agentMessage p{margin:0;color:#354b52;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.agentMessage.user .agentMessageLabel{justify-content:flex-end;color:#588176}
+.agentProposal{display:flex;align-items:center;gap:11px;max-width:680px;margin-top:5px;padding:12px 14px;border:1px solid #dce8e7;border-left:3px solid #c28a36;border-radius:8px;background:#fff}
+.agentProposalIcon{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;background:#f8f0df;color:#9b6b22}
+.agentProposalText{display:grid;gap:4px;flex:1;min-width:0}
+.agentProposalText b{color:#31484e;font-size:12px}
+.agentProposalText span{color:#64777d;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.agentProposal>button{flex:none;color:#247b6e;font-size:11px}
+.agentMessage .agentProposal:has(.agentProposalIcon svg.lucide-check){border-left-color:#318c78}
+.agentMessage .agentProposal:has(.agentProposalIcon svg.lucide-x){border-left-color:#b65b50}
+.agentMessage .agentProposal:has(.agentProposalIcon svg.lucide-check) .agentProposalIcon{background:#e8f5ee;color:#2d805f}
+.agentMessage .agentProposal:has(.agentProposalIcon svg.lucide-x) .agentProposalIcon{background:#fff0ee;color:#a94c43}
+.agentThinking{display:flex;align-items:center;gap:8px;align-self:flex-start;color:#70858a;font-size:12px}
+.agentThinking svg,.agentSend svg.lucide-loader-circle{animation:agentSpin 1s linear infinite}
+.agentPromptList{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;margin-top:2px}
+.agentPromptList button{padding:8px 11px;border-color:#dbe7e6;background:#fff;color:#34796e;font-size:11px;font-weight:600}
+.agentPromptList button:hover{border-color:#81b8ad;background:#f4faf8}
+.agentComposer{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;padding:11px 13px 10px;background:#fff;border-top:1px solid #e6edef}
+.agentComposer textarea{min-height:48px;max-height:140px;padding:12px 14px;border-color:#d8e3e5;border-radius:9px;font-size:12px;line-height:1.5}
+.agentComposer textarea:focus{outline:2px solid #a1cdc3}
+.agentSend{display:grid;place-items:center;width:42px;height:42px;padding:0;align-self:end}
+.agentSend:disabled{cursor:default;opacity:.5}
+.agentComposer>small{grid-column:1/-1;color:#839398;font-size:10px;line-height:1.5}
+.agentConfirm .confirmDialogHeader{margin-bottom:12px}
+.agentConfirm .confirmActions .primary{display:inline-flex;align-items:center;gap:7px}
+.agentConfirmNote{margin-top:16px;padding:11px 13px;border-left:3px solid #6fae9e;background:#f1f8f6;color:#58766e;font-size:11px;line-height:1.5}
+@keyframes agentSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .agentLauncher{right:16px;bottom:16px;width:50px;height:50px}
+  .agentPanel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(72dvh,620px);min-height:320px}
+  .agentPanel.expanded{width:calc(100vw - 20px);height:min(88dvh,780px)}
+  .agentHeader{padding:12px 13px 10px}
+  .agentPrivacy{font-size:9px}
+  .agentThread{padding:13px 11px}
+  .agentMessage,.agentMessage.user{max-width:96%}
+  .agentProposal{align-items:flex-start;flex-wrap:wrap}
+  .agentProposal>button{margin-left:43px}
+  .agentComposer{padding:9px 10px 8px}
+}

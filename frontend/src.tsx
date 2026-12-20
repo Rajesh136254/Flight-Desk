@@ -6,6 +6,7 @@ import FleetPage from './FleetPage';
 import MaintenancePlans from './MaintenancePlans';
 import PartsManagement from './PartsManagement';
 import ImpactSavings from './ImpactSavings';
+import FlightDeskAgent from './FlightDeskAgent';
 
 type Item = Record<string, any>;
 const API='/api';
@@ -42,7 +43,7 @@ export function App(){
  {tab==='Impact & ROI'&&<ImpactSavings/>}
  {tab==='Parts Management'&&<PartsManagement parts={parts} users={users} actor={actor} call={call} action={action}/>}
  {tab==='Users & Settings'&&<><div className="heading"><div><div className="eyebrow">ACCESS CONTROL</div><h1>Users & settings</h1><p>Shop Incharge-managed roles and accounts.</p></div></div>{actor?.role==='admin'?<><form className="card inlineform" onSubmit={e=>formSubmit(e,async v=>{await call('/users',{method:'POST',body:JSON.stringify(v)});setUsers(await call('/users'))})}><h2>Create account</h2><input name="name" placeholder="Full name" required/><select name="role"><option value="technician">Technician</option><option value="qa">QA inspector</option><option value="admin">Shop Incharge</option></select><input name="password" type="password" minLength={10} placeholder="Initial password" required/><button className="primary">Create user</button></form><div className="card">{users.map(u=><div className="row" key={u.id}><b>{u.name}</b><span>{roleLabel(u.role)}</span></div>)}</div></>:<div className="card">Your role is {actor?.role}.</div>}</>}
- </section></main></div>
+ </section><FlightDeskAgent actor={actor} call={call} onActionComplete={refresh}/></main></div>
 }
 function formatDate(value:string){const date=new Date(value);return Number.isNaN(date.getTime())?value:date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
 function Metric({label,value,icon}:{label:string,value:any,icon?:React.ReactNode}){return <div className="metric"><div className="metricTop"><span>{label}</span>{icon}</div><strong>{typeof value==='object'?value.f1_macro===undefined?'Not evaluated':'F1 '+value.f1_macro:String(value)}</strong></div>}

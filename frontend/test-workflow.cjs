@@ -53,3 +53,48 @@ test('password sign-in opens the dashboard and inspection list',async()=>{
   assert.equal(localStorage.getItem('token'),'test-token');
   cleanup();
 });
+
+test('Flight Desk Agent requires confirmation before applying a proposed action',async()=>{
+  localStorage.clear();
+  localStorage.setItem('token','test-token');
+  const requests=[];
+  global.fetch=async(input,options={})=>{
+    const url=String(input);
+    requests.push({url,method:options.method||'GET'});
+    let data={};
+    if(url.endsWith('/me'))data={id:1,name:'Alex Morgan',role:'admin'};
+    else if(url.endsWith('/aircraft'))data=[{id:1,registration:'DEMO-H001',manufacturer:'Fictional Rotorworks',model:'HX-1',serial:'SIM-1',programme:'Demo',hours:19}];
+    else if(url.endsWith('/schedules'))data=[{id:2,name:'20-hour plan',programme:'Demo',interval_hours:20}];
+    else if(url.endsWith('/jobs'))data=[];
+    else if(url.endsWith('/dashboard'))data={aircraft:1,upcoming:[],jobs:[]};
+    else if(url.endsWith('/parts'))data=[];
+    else if(url.endsWith('/users'))data=[{id:2,name:'Sam Rivera',role:'technician'}];
+    else if(url.endsWith('/agent/chat'))data={reply:'I can raise the inspection for DEMO-H001.',action:{type:'raise_inspection',aircraft_id:1,schedule_id:2,hours:20,summary:'Record 20 flight hours and raise the 20-hour plan for DEMO-H001.'}};
+    else if(url.endsWith('/raise-inspection'))data={aircraft:{},job:{id:88}};
+    return {ok:true,json:async()=>data};
+  };
+  render(React.createElement(App));
+  await screen.findByText('Inspection dashboard');
+  assert.equal(screen.queryByRole('button',{name:'Flight Desk Agent'}),null);
+  fireEvent.click(screen.getByRole('button',{name:'Open Flight Desk Agent'}));
+  await screen.findByRole('heading',{name:'Flight Desk Agent'});
+  const agentPanel=screen.getByRole('heading',{name:'Flight Desk Agent'}).closest('.agentPanel');
+  fireEvent.click(screen.getByRole('button',{name:'Expand chat'}));
+  assert.equal(agentPanel.classList.contains('expanded'),true);
+  fireEvent.click(screen.getByRole('button',{name:'Restore chat size'}));
+  assert.equal(agentPanel.classList.contains('expanded'),false);
+  fireEvent.change(screen.getByLabelText('Message Flight Desk Agent'),{target:{value:'Raise the due inspection'}});
+  fireEvent.click(screen.getByRole('button',{name:'Send message'}));
+  await screen.findByRole('button',{name:'Review'});
+  assert.equal(requests.some(request=>request.url.endsWith('/raise-inspection')),false);
+  fireEvent.click(screen.getByRole('button',{name:'Review'}));
+  await screen.findByRole('heading',{name:'Confirm this action?'});
+  fireEvent.click(screen.getByRole('button',{name:/Confirm action/}));
+  await screen.findByText('Action completed');
+  assert.equal(requests.some(request=>request.url.endsWith('/raise-inspection')&&request.method==='POST'),true);
+  fireEvent.click(screen.getByRole('button',{name:'Close Flight Desk Agent'}));
+  await waitFor(()=>assert.equal(screen.queryByRole('heading',{name:'Flight Desk Agent'}),null));
+  fireEvent.click(screen.getByRole('button',{name:'Open Flight Desk Agent'}));
+  await screen.findByText('Action completed');
+  cleanup();
+});
